@@ -1,6 +1,6 @@
 {
   "name": "@nerevu/gzip-brunch",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Adds gzip and brotli compression to brunch",
   "main": "./lib/index",
   "homepage": "https://github.com/nerevu/gzip-brunch",
