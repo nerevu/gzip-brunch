@@ -18,4 +18,5 @@ jobs:
           cache: npm
       - run: npm install --global npm@12.2
       - run: npm ci
+      - run: npm run lint
       - run: npm test

@@ -1,28 +1,38 @@
-# gzip-brunch [![Build Status](https://secure.travis-ci.org/banyan/gzip-brunch.png?branch=master)](http://travis-ci.org/banyan/gzip-brunch)
+# gzip-brunch [![CI](https://github.com/nerevu/gzip-brunch/actions/workflows/ci.yml/badge.svg)](https://github.com/nerevu/gzip-brunch/actions/workflows/ci.yml)
 
-Adds gzip support to [brunch](http://brunch.io).
+Adds gzip and brotli compression to [brunch](https://brunch.io).
 
-The plugin will gzipfy HTML files, JS files and CSS files.
+A fork of [banyan/gzip-brunch](https://github.com/banyan/gzip-brunch) that adds brotli
+compression and compresses SVG, ICO, and XML files as well as HTML, JS, and CSS.
 
 ## Usage
 
 Install the plugin via npm with:
 
 ```
-$ npm install --save gzip-brunch
+$ npm install --save-dev @nerevu/gzip-brunch
 ```
 
-This plugin works only when optimized option is passed.
+The plugin only runs when brunch optimizes, e.g.
 
 ```
 $ brunch build --production
 ```
 
+It writes a `.gz` file (and a `.br` file when brotli is enabled) next to each matching file
+in these directories. Subdirectories aren't traversed.
+
+| Files | Directory |
+|---|---|
+| `*.html` | `public` |
+| `*.js` | `public/<paths.javascript>` |
+| `*.css` | `public/<paths.stylesheet>` |
+| `*.svg` | `public/<paths.image>` |
+| `*.ico`, `*.xml` | `public/<paths.root>` |
+
 ## Config
 
-To specify gzip options, use `config.plugins.gzip` object.
-
-### Change JS path or CSS path
+Set options in the `config.plugins.gzip` object.
 
 ```coffeescript
 config =
@@ -31,33 +41,33 @@ config =
       paths:
         javascript: 'javascripts'
         stylesheet: 'stylesheets'
+        image: 'images'
+        root: ''
+      quality: 9
       removeOriginalFiles: false
       renameGzipFilesToOriginalFiles: false
+      renameBrotliFilesToOriginalFiles: false
+      brotli:
+        enable: true
+        quality: 11
 ```
 
-* default
-
-<table>
-  <tr>
-    <th>gzip.paths.javascript</th>
-    <td>javascripts</td>
-  </tr>
-  <tr>
-    <th>gzip.paths.stylesheet</th>
-    <td>stylesheets</td>
-  </tr>
-  <tr>
-    <th>gzip.removeOriginalFiles</th>
-    <td>false</td>
-  </tr>
-  <tr>
-    <th>gzip.renameGzipFilesToOriginalFiles</th>
-    <td>false</td>
-  </tr>
-</table>
+| Option | Default | Description |
+|---|---|---|
+| `paths.javascript` | `javascripts` | JS directory, relative to `public` |
+| `paths.stylesheet` | `stylesheets` | CSS directory, relative to `public` |
+| `paths.image` | `images` | SVG directory, relative to `public` |
+| `paths.root` | `''` | ICO and XML directory, relative to `public` |
+| `quality` | `9` (best compression) | gzip compression level |
+| `removeOriginalFiles` | `false` | delete the original files after compressing |
+| `renameGzipFilesToOriginalFiles` | `false` | rename `.gz` files to the original file names |
+| `renameBrotliFilesToOriginalFiles` | `false` | rename `.br` files to the original file names |
+| `brotli.enable` | `false` | also write brotli (`.br`) files |
+| `brotli.quality` | `11` (max quality) | brotli quality level |
 
 ## CHANGELOG
 
+* 1.4.0 (17 Dec 2026) - Published as `@nerevu/gzip-brunch`. Adds brotli compression, SVG, ICO, and XML support, and requires node 26 and npm 12.
 * 1.3.0 (03 May 2014) - Enhancement for renaming option [#6](https://github.com/banyan/gzip-brunch/pull/6).
 * 1.2.0 (20 Feb 2014) - Changed [#3](https://github.com/banyan/gzip-brunch/pull/3) behaviour as optionize. See [#5](https://github.com/banyan/gzip-brunch/pull/5)
 * 1.1.0 (06 Feb 2014) - Original files are deleted when compressing is done: [#3](https://github.com/banyan/gzip-brunch/pull/3)
@@ -67,6 +77,4 @@ config =
 
 ## License
 
-The MIT License (MIT)
-
-Copyright (c) 2013 Kohei Hasegawa
+MIT, see [LICENSE](LICENSE).
