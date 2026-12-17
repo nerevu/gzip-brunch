@@ -16,16 +16,12 @@
   "scripts": {
     "prepare": "rm -rf lib && coffee --bare --output lib/ src/",
     "watch": "coffee -wo lib/ src/",
-    "mocha": "mocha --require coffeescript/register test/**/*.coffee",
-    "cover": "nyc report --reporter=text-lcov --reporter=text-summary",
-    "test": "npm run mocha && npm run cover"
+    "test": "mocha --require coffeescript/register \"test/**/*.coffee\""
   },
   "devDependencies": {
     "chai": "^3.3.0",
-    "coffee-coverage": "^3.0.1",
     "coffeescript": "^2.4.1",
-    "mocha": "^12.0.3",
-    "nyc": "^18.0.0"
+    "mocha": "^12.0.3"
   },
   "overrides": {
     "glob": "^15.0.5",
