@@ -1,21 +1,49 @@
 {
-  "name": "gzip-brunch",
-  "version": "1.3.0",
-  "description": "Adds gzip support to brunch.",
-  "author": "Kohei Hasegawa",
-  "homepage": "https://github.com/banyan/gzip-brunch",
+  "name": "@nerevu/gzip-brunch",
+  "version": "1.4.0",
+  "description": "Adds gzip and brotli compression to brunch",
+  "main": "./lib/index",
+  "homepage": "https://github.com/nerevu/gzip-brunch",
   "repository": {
     "type": "git",
-    "url": "git@github.com:banyan/gzip-brunch.git"
+    "url": "git+ssh://git@github.com/nerevu/gzip-brunch.git"
   },
-  "main": "./lib/index",
+  "bugs": {
+    "url": "https://github.com/nerevu/gzip-brunch/issues"
+  },
   "scripts": {
-    "prepublish": "rm -rf lib && coffee --bare --output lib/ src/",
-    "test": "node_modules/.bin/mocha"
+    "prepare": "rm -rf lib && coffee --bare --output lib/ src/",
+    "watch": "coffee -wo lib/ src/",
+    "test": "mocha --require coffeescript/register \"test/**/*.coffee\"",
+    "lint": "coffeelint src/index.coffee"
+  },
+  "keywords": [
+    "brunch",
+    "brunchplugin",
+    "gzip",
+    "brotli",
+    "compression"
+  ],
+  "author": "Kohei Hasegawa",
+  "contributors": [
+    "Reuben Cummings"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": "~26.15",
+    "npm": "~12.2"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "devDependencies": {
-    "mocha": "1.13.0",
-    "chai": "1.8.0",
-    "coffee-script": "latest"
+    "@coffeelint/cli": "^5.2.15",
+    "chai": "^3.3.0",
+    "coffeescript": "^2.4.1",
+    "mocha": "^12.0.3"
+  },
+  "overrides": {
+    "glob": "^15.0.5",
+    "minimatch": "^11.0.13"
   }
 }
