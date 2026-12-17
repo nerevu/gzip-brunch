@@ -71,7 +71,8 @@ and `renameBrotliFilesToOriginalFiles` is set, the first one in that order wins.
 
 ## CHANGELOG
 
-* 1.4.0 (17 Dec 2026) - Published as `@nerevu/gzip-brunch`. Adds brotli compression, SVG, ICO, and XML support, and requires node 26 and npm 12. Fixes removing or renaming originals before compression finished, and skips missing directories instead of stopping.
+* 1.4.1 (17 Dec 2026) - Fixes removing or renaming originals before compression finished, and skips missing directories instead of stopping.
+* 1.4.0 (17 Dec 2026) - Published as `@nerevu/gzip-brunch`. Adds brotli compression, SVG, ICO, and XML support, and requires node 26 and npm 12.
 * 1.3.0 (03 May 2014) - Enhancement for renaming option [#6](https://github.com/banyan/gzip-brunch/pull/6).
 * 1.2.0 (20 Feb 2014) - Changed [#3](https://github.com/banyan/gzip-brunch/pull/3) behaviour as optionize. See [#5](https://github.com/banyan/gzip-brunch/pull/5)
 * 1.1.0 (06 Feb 2014) - Original files are deleted when compressing is done: [#3](https://github.com/banyan/gzip-brunch/pull/3)
